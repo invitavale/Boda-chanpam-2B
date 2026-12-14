@@ -460,6 +460,13 @@ function initializeGuestGreeting() {
     const greeting = document.getElementById('guestGreeting');
     if (!section || !badge || !subtitle || !greeting) return;
 
+    // Enlace personal del panel (?i=CÓDIGO): los nombres vienen de Invitavale
+    if (params.get('i') && window.InvitavaleRSVP) {
+        InvitavaleRSVP.listo.then(pintarInvitadosPanel);
+        document.addEventListener('invitavale:respondido', pintarInvitadosPanel);
+        return;
+    }
+
     let names = [];
 
     if (invitadosParam) {
@@ -494,6 +501,32 @@ function initializeGuestGreeting() {
         greeting.appendChild(nameSpan);
     });
 
+    section.style.display = 'block';
+}
+
+// Nombres del panel de Invitavale debajo de la cuenta regresiva: los que puso el
+// anfitrión, los que escribió el invitado y "Acompañante" en los lugares sin nombre.
+function pintarInvitadosPanel() {
+    const R = window.InvitavaleRSVP, g = R && R.invitado;
+    const section = document.getElementById('guestSection');
+    if (!g || !section) return;
+    let personas = typeof R.personas === 'function' ? R.personas() : null;
+    if (!personas) {   // script anterior: nombre de la invitación + lugares sin nombre
+        personas = [{ nombre: g.nombre }];
+        for (let i = 1; i < g.pases; i++) personas.push({ vacio: true });
+    }
+    document.getElementById('guestBadge').textContent = g.pases;
+    const subtitle = document.getElementById('guestSubtitle');
+    subtitle.textContent = g.pases === 1 ? 'Invitación para 1 persona' : `Invitación para ${g.pases} personas`;
+    subtitle.style.display = 'block';
+    const greeting = document.getElementById('guestGreeting');
+    greeting.innerHTML = '';
+    personas.forEach((p, index) => {
+        const nameSpan = document.createElement('span');
+        nameSpan.className = `guest-name color-${(index % 4) + 1}` + (p.vacio ? ' guest-name--vacio' : '');
+        nameSpan.textContent = p.vacio ? 'Acompañante' : p.nombre;
+        greeting.appendChild(nameSpan);
+    });
     section.style.display = 'block';
 }
 

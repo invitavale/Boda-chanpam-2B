@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google.com">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=35">
+    <link rel="stylesheet" href="CCSB.css?v=36">
     <link rel="stylesheet" href="regalo-modal.css?v=8">
         <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -444,7 +444,7 @@
         }
     </style>
 </head>
-<body>
+<body data-iv-evento="boda-chanpam-2b" data-iv-fecha="2027-02-13T17:00:00-04:00">
     <!-- Intro: sobre animado (hay que tocar para abrir) -->
     <div id="introOverlay" class="intro-overlay" role="button" aria-label="Toca para abrir la invitación">
         <video id="introVideo" class="intro-video" src="intro-sobre.mp4?v=6" poster="intro-sobre-poster.jpg?v=6" playsinline webkit-playsinline muted preload="auto"></video>
@@ -501,12 +501,6 @@
         <div class="section-divider pincel a-oscuro" aria-hidden="true"></div>
         <!-- Countdown + calendario (fondo chocolate) -->
         <div class="countdown-section tono-oscuro">
-            <div id="guestSection" class="guest-section" style="display:none;">
-                <div id="guestBadge" class="guest-badge">0</div>
-                <h2 class="guest-title">¡Bienvenidos!</h2>
-                <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
-                <div id="guestGreeting" class="guest-greeting"></div>
-            </div>
             <div class="fecha-escrita" aria-label="Sábado 13 de febrero de 2027, 5:00 de la tarde">
                 <p class="fe-dia">Sábado</p>
                 <p class="fe-fecha">13 de febrero de 2027</p>
@@ -535,6 +529,14 @@
                     <div class="countdown-number" id="seconds">00</div>
                     <div class="countdown-label">SEGUNDOS</div>
                 </div>
+            </div>
+            <!-- Invitados: con el enlace personal (?i=CÓDIGO) salen los nombres del panel de Invitavale.
+                 También acepta los enlaces viejos ?invitados= o ?familia= -->
+            <div id="guestSection" class="guest-section" style="display:none;">
+                <div id="guestBadge" class="guest-badge">0</div>
+                <h2 class="guest-title">¡Bienvenidos!</h2>
+                <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
+                <div id="guestGreeting" class="guest-greeting"></div>
             </div>
         </div>
 
@@ -689,7 +691,8 @@
                     <img src="iconos/anim/sobre.webp" alt="Confirmar asistencia" class="theme-icon-img rsvp-img insp-fijo">
                 </div>
 
-                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                <div id="iv-rsvp" data-placeholder="Déjale un mensaje a los novios (opcional)"
+                     data-gracias="¡Gracias por confirmar!" data-gracias-no="Gracias por avisarnos"></div>
             </div>
         </section>
 
@@ -735,7 +738,8 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=27" defer></script>
+        <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+        <script src="JAVAB.js?v=28" defer></script>
         <script src="regalo-modal.js?v=8" defer></script>
 </body>
 </html>

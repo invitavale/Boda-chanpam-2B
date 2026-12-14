@@ -129,6 +129,46 @@ html { background-color: #F3EBDD; }
 .guest-name.color-3 { background: hsl(var(--brown-dark) / 0.1); }
 .guest-name.color-4 { background: hsl(var(--gold) / 0.14); }
 
+.guest-name--vacio {
+    font-style: italic;
+    font-weight: 400;
+    color: hsl(var(--foreground) / 0.55);
+    background: transparent !important;
+    border: 1px dashed hsl(var(--gold) / 0.7);
+}
+
+/* Confirmación del panel de Invitavale (invitavale-rsvp.js) */
+#iv-rsvp {
+    order: 3;
+    width: 100%;
+    max-width: 26rem;
+    --iv-acento: #5E7A4C;
+    --iv-suave: hsl(var(--foreground) / 0.65);
+    --iv-borde: hsl(var(--gold) / 0.45);
+    --iv-fondo: #fffdf8;
+    --iv-radio: 12px;
+}
+#iv-rsvp .iv-hola { font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 1.45rem; }
+#iv-rsvp .iv-per .iv-n { font-family: 'Bodoni Moda', serif; font-size: 1.05rem; }
+#iv-rsvp .iv-btn { width: 100%; justify-content: center; margin-top: .9rem; }
+#iv-rsvp .iv-btn.iv-alt {
+    background: #fffdf8 !important;
+    color: #2C3823 !important;
+    opacity: 1 !important;
+    border: 1px solid hsl(var(--gold) / 0.8) !important;
+    box-shadow: none !important;
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+}
+#iv-rsvp { margin-bottom: 4.5rem; position: relative; z-index: 2; }
+#iv-rsvp .iv-chip, #iv-rsvp .iv-step button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    display: inline-flex;
+    justify-content: center;
+}
+
 @media (max-width: 480px) {
     .guest-section { padding: 2rem 1rem; }
     .guest-title { font-size: 2.4rem; }
