@@ -137,6 +137,17 @@ html { background-color: #F3EBDD; }
     border: 1px dashed hsl(var(--gold) / 0.7);
 }
 
+/* Sección de invitados (debajo del itinerario) */
+.invitados-section {
+    width: 100%;
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: 3rem 1.25rem 2rem;
+    background: hsl(var(--warm-white));
+    text-align: center;
+}
+.invitados-section .guest-section { width: calc(100% - 1rem) !important; max-width: 26rem !important; margin: 0 auto !important; box-sizing: border-box; }
+
 /* Confirmación del panel de Invitavale (invitavale-rsvp.js) */
 #iv-rsvp {
     order: 3;

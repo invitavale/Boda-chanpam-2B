@@ -502,6 +502,8 @@ function initializeGuestGreeting() {
     });
 
     section.style.display = 'block';
+    const envoltura = document.getElementById('invitadosSeccion');
+    if (envoltura) envoltura.style.display = 'block';
 }
 
 // Nombres del panel de Invitavale debajo de la cuenta regresiva: los que puso el
@@ -528,6 +530,8 @@ function pintarInvitadosPanel() {
         greeting.appendChild(nameSpan);
     });
     section.style.display = 'block';
+    const envoltura = document.getElementById('invitadosSeccion');
+    if (envoltura) envoltura.style.display = 'block';
 }
 
 // Forzar limpieza de caches en clientes antiguos

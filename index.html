@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google.com">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=36">
+    <link rel="stylesheet" href="CCSB.css?v=37">
     <link rel="stylesheet" href="regalo-modal.css?v=8">
         <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -530,14 +530,6 @@
                     <div class="countdown-label">SEGUNDOS</div>
                 </div>
             </div>
-            <!-- Invitados: con el enlace personal (?i=CÓDIGO) salen los nombres del panel de Invitavale.
-                 También acepta los enlaces viejos ?invitados= o ?familia= -->
-            <div id="guestSection" class="guest-section" style="display:none;">
-                <div id="guestBadge" class="guest-badge">0</div>
-                <h2 class="guest-title">¡Bienvenidos!</h2>
-                <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
-                <div id="guestGreeting" class="guest-greeting"></div>
-            </div>
         </div>
 
         <!-- Ceremonia y Recepción (fondo marfil, cada una en su tarjeta) -->
@@ -621,6 +613,18 @@
 
         <!-- Party Information -->
         <div class="section-divider pincel a-claro" aria-hidden="true"></div>
+        <!-- Invitados (se muestra solo con enlace personal) -->
+        <section class="invitados-section" id="invitadosSeccion" style="display:none;">
+                <!-- Invitados: con el enlace personal (?i=CÓDIGO) salen los nombres del panel de Invitavale.
+                     También acepta los enlaces viejos ?invitados= o ?familia= -->
+                <div id="guestSection" class="guest-section" style="display:none;">
+                    <div id="guestBadge" class="guest-badge">0</div>
+                    <h2 class="guest-title">¡Bienvenidos!</h2>
+                    <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
+                    <div id="guestGreeting" class="guest-greeting"></div>
+                </div>
+        </section>
+
         <section class="party-section">
             <div class="party-container">
                 <h2 class="section-title">Detalles</h2>
@@ -739,7 +743,7 @@
         })();
         </script>
         <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
-        <script src="JAVAB.js?v=28" defer></script>
+        <script src="JAVAB.js?v=29" defer></script>
         <script src="regalo-modal.js?v=8" defer></script>
 </body>
 </html>
