@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google.com">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=37">
+    <link rel="stylesheet" href="CCSB.css?v=38">
     <link rel="stylesheet" href="regalo-modal.css?v=8">
         <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -617,11 +617,13 @@
         <section class="invitados-section" id="invitadosSeccion" style="display:none;">
                 <!-- Invitados: con el enlace personal (?i=CÓDIGO) salen los nombres del panel de Invitavale.
                      También acepta los enlaces viejos ?invitados= o ?familia= -->
-                <div id="guestSection" class="guest-section" style="display:none;">
-                    <div id="guestBadge" class="guest-badge">0</div>
+                <div id="guestSection" class="guest-section gv-a" style="display:none;">
+                    <img class="gv-flor" src="separador-flores-small.png" alt="" aria-hidden="true">
                     <h2 class="guest-title">¡Bienvenidos!</h2>
-                    <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
+                    <div id="guestBadge" class="guest-badge">0</div>
+                    <p class="gv-kicker">Esta invitación es para</p>
                     <div id="guestGreeting" class="guest-greeting"></div>
+                    <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
                 </div>
         </section>
 
@@ -691,9 +693,6 @@
                 <h2 class="section-title">Confirma tu Asistencia</h2>
                 <p class="section-subtitle">Por favor confírmanos tu asistencia con anticipación</p>
                 
-                <div class="whatsapp-icon modern-icon">
-                    <img src="iconos/anim/sobre.webp" alt="Confirmar asistencia" class="theme-icon-img rsvp-img insp-fijo">
-                </div>
 
                 <div id="iv-rsvp" data-placeholder="Déjale un mensaje a los novios (opcional)"
                      data-gracias="¡Gracias por confirmar!" data-gracias-no="Gracias por avisarnos"></div>
@@ -743,7 +742,7 @@
         })();
         </script>
         <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
-        <script src="JAVAB.js?v=29" defer></script>
+        <script src="JAVAB.js?v=30" defer></script>
         <script src="regalo-modal.js?v=8" defer></script>
 </body>
 </html>

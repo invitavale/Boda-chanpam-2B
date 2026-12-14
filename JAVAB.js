@@ -519,7 +519,7 @@ function pintarInvitadosPanel() {
     }
     document.getElementById('guestBadge').textContent = g.pases;
     const subtitle = document.getElementById('guestSubtitle');
-    subtitle.textContent = g.pases === 1 ? 'Invitación para 1 persona' : `Invitación para ${g.pases} personas`;
+    subtitle.textContent = g.pases === 1 ? '1 lugar reservado' : `${g.pases} lugares reservados`;
     subtitle.style.display = 'block';
     const greeting = document.getElementById('guestGreeting');
     greeting.innerHTML = '';
