@@ -137,125 +137,102 @@ html { background-color: #F3EBDD; }
     border: 1px dashed hsl(var(--gold) / 0.7);
 }
 
-/* Sección de invitados (debajo del itinerario) */
-.invitados-section {
-    width: 100%;
-    align-self: stretch;
-    box-sizing: border-box;
-    padding: 3rem 1.25rem 2rem;
-    background: hsl(var(--warm-white));
+/* ---- Invitados dentro de "Confirma tu Asistencia" (fondo marfil) · 3 diseños: rv-a, rv-b, rv-c ---- */
+.rsvp-section .guest-section {
+    order: 2; width: 100%; max-width: 26rem; box-sizing: border-box;
+    margin: 0 auto 1.2rem !important; padding: 0 1.2rem !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    color: #2C3823; text-align: center;
+}
+.rsvp-section .gv-flor, .rsvp-section .guest-title, .rsvp-section .guest-badge,
+.rsvp-section .gv-kicker, .rsvp-section .guest-subtitle { display: none !important; }
+.rsvp-section .guest-greeting { gap: 0.2rem; }
+.rsvp-section .guest-name { background: none !important; padding: 0; color: #2C3823; }
+
+/* 1 · Dedicatoria: nombres en caligrafía arriba del formulario */
+.rv-a .gv-kicker {
+    display: block !important; font-family: 'EB Garamond', serif; text-transform: uppercase;
+    letter-spacing: 0.32em; font-size: 0.74rem; color: #8C7A3E; margin-bottom: 0.6rem;
+}
+.rv-a .guest-name { font-family: 'Pinyon Script', cursive !important; font-weight: 400 !important; font-size: 2.6rem; line-height: 1.15; }
+.rv-a .guest-name + .guest-name::before { content: '&'; display: block; font-family: 'Pinyon Script', cursive; font-size: 1.5rem; color: #A8914F; line-height: 1; }
+.rv-a .guest-name--vacio { border: none; font-size: 2rem; color: rgba(44, 56, 35, 0.42); }
+.rv-c .guest-section { display: none !important; }
+.rv-a .guest-subtitle {
+    display: flex !important; align-items: center; justify-content: center; gap: 0.8rem; margin: 0.9rem 0 0;
+    font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.05rem; color: #8C7A3E;
+}
+.rv-a .guest-subtitle::before, .rv-a .guest-subtitle::after { content: ''; width: 2.4rem; height: 1px; background: rgba(168, 145, 79, 0.6); }
+.rv-a #iv-rsvp .iv-hola { display: none; }
+
+/* 2 · Sello: sello dorado con los lugares; nombres en líneas finas sin cajas */
+.rv-b .guest-badge {
+    display: flex !important; width: 4.6rem; height: 4.6rem; margin: 0 auto 0.5rem;
+    background: transparent; color: #2C3823; font-size: 1.9rem; font-weight: 600;
+    border: 1px solid #A8914F; box-shadow: 0 0 0 4px #F3EBDD, 0 0 0 5px rgba(168, 145, 79, 0.6);
+}
+.rv-b .gv-kicker { display: block !important; font-size: 0; margin: 0.7rem 0 0; }
+.rv-b .gv-kicker::before { content: 'lugares reservados'; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3em; color: #8C7A3E; font-family: 'EB Garamond', serif; }
+.rv-b .guest-greeting { display: none; }
+.rv-b #iv-rsvp .iv-per { gap: 0; }
+.rv-b #iv-rsvp .iv-per label {
+    background: transparent !important; border: none !important; border-radius: 0 !important;
+    border-bottom: 1px solid rgba(168, 145, 79, 0.45) !important; padding: 0.7rem 0.2rem; min-height: 56px;
+}
+.rv-b #iv-rsvp .iv-per label:first-child { border-top: 1px solid rgba(168, 145, 79, 0.45) !important; }
+.rv-b #iv-rsvp .iv-per .iv-n { font-family: 'Bodoni Moda', serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.95rem; font-weight: 500; }
+.rv-b #iv-rsvp .iv-per input[type=text] { border: none !important; background: transparent !important; font-style: italic; font-size: 1.05rem; }
+
+/* 3 · Tarjetas: cada persona es una tarjeta para marcar, con su nombre en caligrafía */
+.rv-c #iv-rsvp .iv-per { grid-template-columns: 1fr 1fr; gap: 10px; }
+.rv-c #iv-rsvp .iv-per label {
+    flex-direction: column; justify-content: center; gap: 0.5rem; padding: 1.1rem 0.6rem; min-height: 8.5rem;
+    background: rgba(255, 253, 248, 0.75) !important; border: 1px solid rgba(168, 145, 79, 0.5) !important; border-radius: 18px !important;
     text-align: center;
 }
-.invitados-section .guest-section { width: calc(100% - 1rem) !important; max-width: 26rem !important; margin: 0 auto !important; box-sizing: border-box; }
+.rv-c #iv-rsvp .iv-per label:not(.iv-no) { background: rgba(124, 122, 69, 0.12) !important; border-color: #8C7A3E !important; }
+.rv-c #iv-rsvp .iv-per input[type=checkbox] { order: 2; width: 22px; height: 22px; }
+.rv-c #iv-rsvp .iv-per .iv-n { order: 1; flex: none; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 1.9rem; line-height: 1.1; }
+.rv-c #iv-rsvp .iv-per input[type=text] { order: 1; flex: none; width: 100%; text-align: center; font-style: italic; font-size: 0.95rem; padding: 0.5rem; }
+.rv-c #iv-rsvp .iv-per label::after { content: 'Asistirá'; order: 3; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: #8C7A3E; }
 
-/* ---- Invitados sin recuadro: 3 estilos (gv-a, gv-b, gv-c) ---- */
-.invitados-section .guest-section {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0.5rem 0 !important;
-}
-.gv-flor { display: none; width: 62%; max-width: 15rem; margin: 0 auto 0.5rem; }
-.gv-kicker { display: none; }
-.guest-section .guest-greeting { gap: 0.35rem; }
-
-/* A · Clásico: nombres en caligrafía */
-.gv-a .guest-badge, .gv-a .guest-title { display: none; }
-.gv-a .gv-kicker {
-    display: block; font-family: 'EB Garamond', serif; text-transform: uppercase;
-    letter-spacing: 0.32em; font-size: 0.78rem; color: hsl(var(--gold-dark)); margin-bottom: 0.9rem;
-}
-.gv-a .guest-name {
-    background: none !important; padding: 0; font-family: 'Pinyon Script', cursive; font-weight: 400;
-    font-size: 2.5rem; line-height: 1.15; color: #2C3823;
-}
-.gv-a .guest-name + .guest-name::before { content: '&'; display: block; font-family: 'Pinyon Script', cursive; font-size: 1.6rem; color: hsl(var(--gold)); line-height: 1; }
-.gv-a .guest-name--vacio { border: none; font-size: 1.9rem; color: hsl(var(--foreground) / 0.45); }
-.gv-a .guest-subtitle {
-    display: flex !important; align-items: center; justify-content: center; gap: 0.8rem; margin: 1.1rem 0 0;
-    font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.05rem; color: hsl(var(--gold-dark));
-}
-.gv-a .guest-subtitle::before, .gv-a .guest-subtitle::after { content: ''; width: 2.6rem; height: 1px; background: hsl(var(--gold) / 0.7); }
-
-/* B · Sello: número en sello dorado y nombres en mayúsculas */
-.gv-b .guest-title, .gv-b .guest-subtitle { display: none !important; }
-.gv-b .guest-badge {
-    width: 5rem; height: 5rem; margin: 0 auto 0.4rem; background: transparent; color: hsl(var(--gold-dark));
-    border: 1px solid hsl(var(--gold)); box-shadow: 0 0 0 4px hsl(var(--warm-white)), 0 0 0 5px hsl(var(--gold) / 0.6);
-    font-size: 2rem; font-weight: 600; position: relative;
-}
-.gv-b .gv-kicker {
-    display: block; font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.05rem;
-    color: hsl(var(--gold-dark)); margin: 0.9rem 0 1rem;
-}
-.gv-b .gv-kicker::before { content: 'lugares reservados'; display: block; font-style: normal; text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.7rem; margin-bottom: 1.1rem; }
-.gv-b .guest-greeting { gap: 0; }
-.gv-b .guest-name {
-    background: none !important; padding: 0.55rem 0; font-family: 'Bodoni Moda', serif; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.16em; font-size: 1.05rem; color: #2C3823;
-}
-.gv-b .guest-name + .guest-name { border-top: 1px solid hsl(var(--gold) / 0.45); min-width: 11rem; justify-content: center; }
-.gv-b .guest-name--vacio { border: none; color: hsl(var(--foreground) / 0.45); font-style: italic; text-transform: none; letter-spacing: 0.04em; font-family: 'EB Garamond', serif; font-size: 1.15rem; }
-.gv-b .guest-name + .guest-name--vacio { border-top: 1px solid hsl(var(--gold) / 0.45); }
-
-/* C · Floral: flores, bienvenida y nombres suaves */
-.gv-c .gv-flor { display: block; }
-.gv-c .guest-badge { display: none; }
-.gv-c .guest-title { font-size: 2.6rem; margin-bottom: 0.2rem; }
-.gv-c .gv-kicker { display: block; font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.05rem; color: hsl(var(--foreground) / 0.7); margin-bottom: 0.9rem; }
-.gv-c .guest-greeting { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
-.gv-c .guest-name {
-    background: hsl(var(--sage) / 0.12) !important; border-radius: 999px; padding: 0.45rem 1.2rem;
-    font-family: 'EB Garamond', serif; font-weight: 500; font-size: 1.15rem; color: #2C3823;
-}
-.gv-c .guest-name--vacio { background: transparent !important; border: 1px dashed hsl(var(--gold) / 0.8); font-style: italic; color: hsl(var(--foreground) / 0.5); }
-.gv-c .guest-subtitle { display: block !important; margin: 1rem 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.24em; color: hsl(var(--gold-dark)); }
-
-/* Confirmación del panel de Invitavale (invitavale-rsvp.js) */
+/* Confirmación del panel de Invitavale (invitavale-rsvp.js) · sección marfil */
 #iv-rsvp {
     order: 3;
     width: 100%;
     max-width: 26rem;
-    /* la sección de confirmar es verde oscuro: textos claros */
-    --iv-acento: #C9B27A;
-    --iv-texto: #F3EBDD;
-    --iv-suave: rgba(243, 235, 221, 0.78);
-    --iv-borde: rgba(201, 178, 122, 0.45);
-    --iv-fondo: rgba(255, 253, 248, 0.07);
+    margin-bottom: 4.5rem; position: relative; z-index: 2; padding: 0 1.2rem; box-sizing: border-box;
+    --iv-acento: #4F6B42;
+    --iv-texto: #2C3823;
+    --iv-suave: rgba(44, 56, 35, 0.72);
+    --iv-borde: rgba(168, 145, 79, 0.5);
+    --iv-fondo: rgba(255, 253, 248, 0.8);
     --iv-radio: 14px;
-    color: #F3EBDD;
+    color: #2C3823;
 }
-#iv-rsvp .iv-sub, #iv-rsvp .iv-nota, #iv-rsvp .iv-h { color: rgba(243, 235, 221, 0.82); }
-#iv-rsvp .iv-per label { color: #F3EBDD; backdrop-filter: blur(2px); }
-#iv-rsvp .iv-per label.iv-no { opacity: 0.75; }
-#iv-rsvp input[type=text], #iv-rsvp textarea {
-    background: rgba(255, 253, 248, 0.07) !important; color: #F3EBDD !important;
-    border-color: rgba(201, 178, 122, 0.5) !important;
-}
-#iv-rsvp input::placeholder, #iv-rsvp textarea::placeholder { color: rgba(243, 235, 221, 0.55); }
-#iv-rsvp input[type=checkbox] { accent-color: #C9B27A; }
-#iv-rsvp .iv-ok, #iv-rsvp .iv-ok * { color: #F3EBDD; }
+#iv-rsvp input[type=text], #iv-rsvp textarea { background: #fffdf8 !important; color: #2C3823 !important; }
+#iv-rsvp input::placeholder, #iv-rsvp textarea::placeholder { color: rgba(44, 56, 35, 0.48); }
+#iv-rsvp input[type=checkbox] { accent-color: #4F6B42; }
 #iv-rsvp .iv-hola { font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 1.45rem; }
 #iv-rsvp .iv-per .iv-n { font-family: 'Bodoni Moda', serif; font-size: 1.05rem; }
 #iv-rsvp .iv-btn {
     display: flex !important; width: auto !important; min-width: 13.5rem; justify-content: center;
     margin: 1.2rem auto 0 !important; padding: 0.7rem 1.9rem !important;
-    background: #F3EBDD !important; color: #2C3823 !important;
-    border: 1px solid #C9B27A !important;
+    background: #3E5A35 !important; color: #F3EBDD !important;
+    border: 1px solid #A8914F !important;
     font-family: 'EB Garamond', serif; font-size: 0.82rem !important; font-weight: 500 !important;
     letter-spacing: 0.22em; text-transform: uppercase;
-    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6) !important;
+    box-shadow: 0 8px 20px -10px rgba(44, 56, 35, 0.6) !important;
 }
 #iv-rsvp .iv-btn.iv-alt {
     min-width: 0; margin-top: 0.6rem !important; padding: 0.4rem 0.8rem !important;
-    background: transparent !important; color: rgba(243, 235, 221, 0.85) !important;
+    background: transparent !important; color: rgba(44, 56, 35, 0.75) !important;
     border: none !important; box-shadow: none !important;
     font-size: 0.74rem !important; letter-spacing: 0.16em;
-    text-decoration: underline; text-underline-offset: 4px; text-decoration-color: hsl(var(--gold) / 0.7);
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #A8914F;
     opacity: 1 !important; position: relative; z-index: 2;
 }
 #iv-rsvp .iv-btn:hover { transform: translateY(-1px) !important; }
-#iv-rsvp { margin-bottom: 4.5rem; position: relative; z-index: 2; padding: 0 1.2rem; box-sizing: border-box; }
 #iv-rsvp .iv-chip, #iv-rsvp .iv-step button {
     padding: 0.5rem 1rem;
     font-size: 1rem;
